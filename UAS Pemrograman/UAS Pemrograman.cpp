@@ -73,8 +73,7 @@ static int       jumlahTiket = 0;
 static Pemesanan daftar[MAX_PEMESANAN];   // dari file
 
 
-// FUNGSI BANTU INPUT
-
+// FUNGSI BANTU UNTUK INPUT
 // Baca satu baris teks
 string bacaTeks(const string& prompt, size_t maksPanjang = 49)
 {
@@ -105,7 +104,6 @@ int bacaAngka(const string& prompt)
 
 
 // MAHASISWA 1: FUNGSI STRING (nama, ID pelanggan, kode tiket)
-
 
 // Huruf pertama setiap kata pada nama dijadikan huruf besar
 void kapitalAwalKata(string& s)
