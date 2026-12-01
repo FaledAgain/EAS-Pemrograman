@@ -751,6 +751,50 @@ void transaksiBaru()
     cout << "Sisa tiket " << t->kode << ": " << t->tersedia << '\n';
 }
 
+void menuHapusPelanggan()
+{
+    tampilDataPelanggan();
+
+    if (jumlahPelanggan == 0) return;
+
+    string id = bacaTeks("\nID pelanggan yang dihapus: ");
+    ubahKeKapital(id);
+
+    Pelanggan* p = cariPelangganById(id);
+
+    if (p == nullptr) {
+        cout << "ID pelanggan tidak ditemukan!\n";
+        return;
+    }
+
+    cout << "\nData pelanggan yang akan dihapus:\n";
+    cout << "ID      : " << p->id << '\n';
+    cout << "Nama    : " << p->nama << '\n';
+    cout << "Telepon : " << p->telepon << '\n';
+
+    string konfirmasi = bacaTeks(
+        "\nYakin ingin menghapus pelanggan ini? (Y/N): "
+    );
+    ubahKeKapital(konfirmasi);
+
+    if (konfirmasi != "Y") {
+        cout << "Penghapusan dibatalkan.\n";
+        return;
+    }
+
+    int indeks = static_cast<int>(p - dataPelanggan);
+
+    for (int i = indeks; i < jumlahPelanggan - 1; i++) {
+        dataPelanggan[i] = dataPelanggan[i + 1];
+    }
+
+    jumlahPelanggan--;
+
+    simpanSemuaPelanggan();
+
+    cout << "Data pelanggan berhasil dihapus!\n";
+}
+
 
 // MENU
 
@@ -768,11 +812,12 @@ int main()
         cout << "3. Lihat daftar tiket\n";
         cout << "4. Lihat data pelanggan\n";
         cout << "5. Ubah data pelanggan\n";
-        cout << "6. Tambah stok tiket\n";
-        cout << "7. Lihat riwayat pemesanan\n";
-        cout << "8. Rekap penjualan\n";
-        cout << "9. Keluar\n";
-        pilihan = bacaAngka("Pilih menu (1-9): ");
+		cout << "6. Hapus data pelanggan\n";
+        cout << "7. Tambah stok tiket\n";
+        cout << "8. Lihat riwayat pemesanan\n";
+        cout << "9. Rekap penjualan\n";
+        cout << "10. Keluar\n";
+        pilihan = bacaAngka("Pilih menu (1-10): ");
 
         switch (pilihan) {
         case 1: transaksiBaru();       break;
@@ -780,13 +825,14 @@ int main()
         case 3: tampilDaftarTiket();   break;
         case 4: tampilDataPelanggan(); break;
         case 5: menuUbahPelanggan();   break;
-        case 6: menuTambahStok();      break;
-        case 7: tampilRiwayat();       break;
-        case 8: tampilRekap();         break;
-        case 9: cout << "\nTerima kasih telah menggunakan program pembelian tiket!\n"; break;
+        case 6: menuHapusPelanggan();  break;
+        case 7: menuTambahStok();      break;
+        case 8: tampilRiwayat();       break;
+        case 9: tampilRekap();         break;
+        case 10: cout << "\nTerima kasih telah menggunakan program pembelian tiket!\n"; break;
         default: cout << "Menu tidak valid!\n";
         }
-    } while (pilihan != 9);
+    } while (pilihan != 10);
 
     return 0;
 }
